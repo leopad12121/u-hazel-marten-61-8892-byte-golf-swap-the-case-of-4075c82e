@@ -1,9 +1,5 @@
-import fs from "node:fs";
-
-const name = fs.readdirSync("/input")[0];
-const text = fs.readFileSync("/input/" + name, "utf8");
-const answer = text.replace(/[a-zA-Z]/g, (letter) =>
-  letter < "a" ? letter.toLowerCase() : letter.toUpperCase()
-);
-
-fs.writeFileSync("/output/" + name.slice(0, -2) + "out", answer);
+import {readdirSync,readFileSync,writeFileSync} from "node:fs";
+const file=readdirSync("/input").find(n=>n.endsWith(".in"));
+const data=readFileSync("/input/"+file);
+const out=Buffer.from(data.map(b=>b>64&&b<91?b+32:b>96&&b<123?b-32:b));
+writeFileSync("/output/"+file.slice(0,-3)+".out",out);
